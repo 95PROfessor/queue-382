@@ -27,8 +27,8 @@ html{background:#e4e9eb}body{min-height:100vh;isolation:isolate;background:trans
 <section id="gate" hidden><b id="gateText"></b></section><div id="privateApp" hidden><div class="tools"><b id="myName"></b><small id="sync" role="status" hidden></small></div><section><h2>Очередь на поездку</h2><div id="list"></div><button id="openForm" class="main">Записать явку</button></section>
 <section id="absent" hidden><h2>Временно вне очереди</h2><div id="absentList"></div></section>
 <form id="booking" hidden><h2 id="formTitle"></h2><div id="stops"></div><fieldset><legend>Время явки</legend><div class="wheels"><div><small>Часы</small><div class="dial" id="hours" tabindex="0" role="spinbutton" aria-label="Часы"></div></div><b>:</b><div><small>Минуты</small><div class="dial" id="minutes" tabindex="0" role="spinbutton" aria-label="Минуты"></div></div></div></fieldset><div class="tools"><button type="button" id="cancel">Закрыть</button><button style="background:#006e60;color:white">Сохранить</button></div></form>
-<section id="helperPanel" hidden><h2>Помощники</h2><ul id="helperList"></ul></section><p role="status" id="msg"></p>
-<details open><summary>История бригады</summary><ol id="history"></ol><button id="undo">Отменить последнее действие</button></details>
+<details id="helperPanel" hidden><summary>Закреплённые</summary><ul id="helperList"></ul></details><p role="status" id="msg"></p>
+<details><summary>История</summary><ol id="history"></ol><button id="undo">Отменить последнее действие</button></details>
 <details id="access" hidden><summary>Назначения участников</summary><p>Машинист участвует в очереди. Помощник видит очередь и историю.</p><div id="requests"></div><div id="delegates"></div></details>
 <details id="rosterPanel" hidden><summary>Состав и порядок бригад</summary><p>Перетащите строки за ⠿. Состав пополняется после подтверждения участников.</p><div id="roster"></div><div class="tools" id="rosterActions"><button id="add" hidden>Добавить машиниста</button><button id="apply">Сохранить порядок</button></div></details>
 </div><footer><small>Создатель сайта — Ахмед</small><button type="button" id="logout" hidden>Выйти</button></footer></main>
@@ -89,14 +89,14 @@ function driverRow(number,position,below=null){
  }
  if(position==='1-й в очереди')caption.className='next';
  info.append(title,caption);
- const own=number===actor,status=state.status[number]||'Могу ехать';
- const control=document.createElement(own?'select':'span');
+ const editable=number===actor||admin(),status=state.status[number]||'Могу ехать';
+ const control=document.createElement(editable?'select':'span');
  control.className='availability '+statuses[status];
- if(own){
-  control.setAttribute('aria-label','Мой статус, машинист '+name(number));
+ if(editable){
+  control.setAttribute('aria-label','Статус: '+name(number));
   control.replaceChildren(...Object.keys(statuses).map(s=>option(s,s)));
   control.value=status;
-  control.onchange=()=>{const value=control.value;send('status',{value})};
+  control.onchange=()=>send('status',{id:number,value:control.value});
  }else{control.textContent=status}
  const actions=document.createElement('div');actions.className='row-actions';actions.append(control);
  const pairs=exchanges(),exchange=pairs.find(p=>p.partner===number);
@@ -131,11 +131,11 @@ function historyItem(entry){
 }
 function render(){
  const q=drivers();$('myName').textContent=name(actor);
- const assistants=helpers();
- $('helperPanel').hidden=!assistants.length;
- $('helperList').replaceChildren(...assistants.map(id=>{
+ const participants=[...state.base,...helpers()];
+ $('helperPanel').hidden=!participants.length;
+ $('helperList').replaceChildren(...participants.map(id=>{
   const li=document.createElement('li');
-  li.textContent=name(id);
+  li.textContent=name(id)+' · '+(state.base.includes(id)?'Машинист':'Помощник');
   return li
  }));
  const l=state.last;
@@ -284,7 +284,11 @@ function renderDelegates(){
    };
    label.append(box,document.createTextNode(' Администратор'));row.append(label)
   }
-  panel.append(row)
+  const remove=document.createElement('button');
+  remove.type='button';remove.textContent='🗑';remove.title='Удалить участника';
+  remove.setAttribute('aria-label','Удалить участника: '+name(id));
+  remove.onclick=()=>{if(confirm('Удалить из бригады: '+name(id)+'?'))send('remove',{id})};
+  row.append(remove);panel.append(row)
  }
 }
 </script><script src="config.js"></script><script src="auth.js" type="module"></script></body></html>
