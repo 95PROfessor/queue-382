@@ -42,10 +42,14 @@ window.send=async(type,params={},version=state.version)=>{
 function drawRequests(){
  const panel=$('requests');panel.replaceChildren();
  for(const [uid,request] of Object.entries(requests)){
+  if(request.rejected)continue;
   const row=document.createElement('div'),label=document.createElement('b'),roles=document.createElement('select'),accept=document.createElement('button');
+  const reject=document.createElement('button');
   row.className='delegate';label.textContent=request.name+' · заявка';
   roles.setAttribute('aria-label','Подтверждаемая роль');roles.append(option('helper','Помощник'),option('driver','Машинист'));roles.value=request.role;
-  accept.textContent='Подтвердить';accept.onclick=()=>send('approve',{uid,role:roles.value});row.append(label,roles,accept);panel.append(row)
+  accept.textContent='Подтвердить';accept.onclick=()=>send('approve',{uid,role:roles.value});
+  reject.textContent='Отклонить';reject.onclick=()=>send('reject',{uid});
+  row.append(label,roles,accept,reject);panel.append(row)
  }
 }
 function clearView(){
@@ -62,15 +66,21 @@ function session(user){
  const g=++generation;clearView();$('logout').hidden=!user;$('sync').hidden=true;
  if(!user){form.hidden=false;$('gate').hidden=true;setMode('login');return}
  gate('Проверяем доступ…');
- let attached=false;
+ let attached=false,started=false;
  observe('members/'+user.uid,member=>{
   if(!member){
    if(attached){session(user);return}
-   api.get(api.ref(db,'requests/'+user.uid)).then(s=>{
-    if(g!==generation||attached)return;
-    if(s.exists()){gate('Заявка на роль «'+(s.val().role==='driver'?'Машинист':'Помощник')+'» ожидает подтверждения.')}
-    else if(!working){$('gate').hidden=true;form.hidden=false;setMode('finish')}
-   }).catch(()=>{if(g===generation)gate('Не удалось загрузить заявку.')});return
+   if(started)return;
+   started=true;
+   post('activateOwner').then(data=>{
+    if(g!==generation||attached||data.activated)return;
+    observe('requests/'+user.uid,request=>{
+     if(attached)return;
+     if(request?.rejected)gate('Заявка отклонена.');
+     else if(request)gate('Заявка на роль «'+(request.role==='driver'?'Машинист':'Помощник')+'» ожидает подтверждения.');
+     else if(!working){$('gate').hidden=true;form.hidden=false;setMode('finish')}
+    },g)
+   }).catch(()=>{if(g===generation&&!attached)gate('Не удалось проверить доступ. Выйдите и войдите снова.')});return
   }
   if(attached)return;attached=true;actor=member.id;
   observe('.info/connected',online=>{connected=online===true;$('sync').hidden=connected;$('sync').textContent=connected?'':'Нет связи. Изменения временно недоступны.'},g);
