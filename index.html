@@ -31,7 +31,7 @@ html{background:#e4e9eb}body{min-height:100vh;isolation:isolate;background:trans
 <details open><summary>История бригады</summary><ol id="history"></ol><button id="undo">Отменить последнее действие</button></details>
 <details id="access" hidden><summary>Назначения участников</summary><p>Машинист участвует в очереди. Помощник видит очередь и историю.</p><div id="requests"></div><div id="delegates"></div></details>
 <details id="rosterPanel" hidden><summary>Состав и порядок бригад</summary><p>Перетащите строки за ⠿. Состав пополняется после подтверждения участников.</p><div id="roster"></div><div class="tools" id="rosterActions"><button id="add" hidden>Добавить машиниста</button><button id="apply">Сохранить порядок</button></div></details>
-</div><footer><small>Создатель сайта — Ахмед Илья</small><button type="button" id="logout" hidden>Выйти</button></footer></main>
+</div><footer><small>Создатель сайта — Ахмед</small><button type="button" id="logout" hidden>Выйти</button></footer></main>
 <script>
 const $=id=>document.getElementById(id),owner=1,maxDrivers=10,ownerName='Жамаев Ахмед';
 let state={base:[],up:[],helpers:[1],status:{},names:{}},actor=null,admins=[],log=[],requests={};
