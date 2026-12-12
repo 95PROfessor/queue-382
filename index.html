@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Закрытый сайт бригады тепловоза 382. Очередь машинистов, направления и время явок."><title>Очередь машинистов тепловоза 382</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf2f4;color:#152d38;font:16px/1.45 system-ui,sans-serif}header,main{max-width:670px;margin:auto;padding:16px}header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #cbd6da}header strong{letter-spacing:.03em}.demo,small{color:#516771;font-size:.87rem}h1{font-size:clamp(1.7rem,6vw,2.3rem);margin:4px 0 16px;letter-spacing:-.045em}h2,summary{font-size:1.12rem;font-weight:700;margin:0 0 10px}section,details,form{border:1px solid #cad7dc;background:white;border-radius:14px;padding:16px;margin-bottom:12px}.last{background:#173e4c;color:white;border:0;border-left:6px solid #efb852}.last small{color:#c8dce0}.last b{display:block;font-size:1.45rem;margin:3px 0}.row,.tools{display:flex;align-items:center;gap:10px}.tools{flex-wrap:wrap}.row{min-height:50px;border-top:1px solid #e4e9eb}.row:first-child{border:0}.pos{color:#61737c;min-width:22px;font-variant-numeric:tabular-nums}.row small{margin-left:auto;text-align:right}.next{color:#006a5c;font-weight:700}button,input,select{font:inherit;color:inherit;border:1px solid #adbdc4;background:white;border-radius:8px;padding:9px;min-height:44px;max-width:100%}button,summary{cursor:pointer}button:disabled{opacity:.5}button.main{background:#006e60;color:white;border:0;width:100%;font-weight:700;margin-top:12px}label{display:block;font-size:.91rem;font-weight:600;margin-top:10px}label>input:not([type=checkbox]),label>select{display:block;width:100%;margin-top:4px}input[type=checkbox]{min-height:0;width:18px;height:18px;vertical-align:middle}.tools>*{flex:1}summary{margin:0}li{padding:6px 0}#msg{color:#005f51;font-weight:600}#msg:empty{display:none}form{background:#f9fcfc}.profile{margin-bottom:14px}.profile select{margin-left:8px}.row b{white-space:nowrap}button:focus-visible,summary:focus-visible{outline:3px solid #d2a037}
+.driver-info{display:grid;gap:1px;padding:7px 0}.driver-info small{text-align:left;margin:0}.row .availability{margin-left:auto;border-radius:9px;padding:7px 9px;font:600 .875rem/1.3 system-ui,sans-serif;border:1px solid transparent}.available{background:#d8f4e4;color:#125b35}.uncertain{background:#fff0af;color:#6a4900}.unavailable{background:#ffe0df;color:#902526}.row select.availability{cursor:pointer;border-color:currentColor}.row select:focus-visible{outline:3px solid #236895}
+.roster-row{display:flex;align-items:center;gap:6px;border-bottom:1px solid #e4e9eb;padding:5px 0}.roster-row input{min-width:0;flex:1}.grip{cursor:grab;touch-action:none;color:#315b67;font-size:1.15rem}.roster-row button{min-width:44px}.dragging{background:#e1f1ef}.roster-row .pos{text-align:center}.driver-info{min-width:0}.driver-info b{white-space:normal;overflow-wrap:anywhere}.availability{flex-shrink:0}#rosterActions{margin-top:12px}
+.row-actions{margin-left:auto;display:grid;justify-items:end;gap:2px;padding:5px 0;max-width:60%}.exchange{margin:0;display:flex;align-items:center;gap:5px;min-height:36px;font-size:.82rem;cursor:pointer}.exchange input{flex:none}.exchange-note{font-size:.82rem;color:#315b67}
+#list>.row:first-child{background:#e5f1ff;border-inline-start:4px solid #2866a6;border-radius:8px;padding:4px 10px;margin-bottom:4px}
+#list>.row:first-child .driver-info small{color:#194c81;font-weight:700}
+#list>.row.is-self,#absentList>.row.is-self{background:#f1ebfc;border-radius:8px;padding:4px 10px}
+.self-badge{display:inline-block;margin-inline-start:6px;padding:1px 7px;border-radius:6px;background:#694397;color:white;font-size:.8rem;vertical-align:middle}
+.delegate{display:flex;align-items:center;gap:9px;min-height:44px;border-top:1px solid #e4e9eb;margin:0}.profile select{max-width:100%;margin-left:0}#history{max-height:19rem;overflow:auto}
+#booking fieldset{margin:14px 0 0;padding:0;border:0}#booking legend{font-weight:600;font-size:.91rem}.wheels{display:flex;align-items:center;gap:8px;text-align:center}.wheels small{font-size:.8rem}.dial{height:108px;width:84px;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain;scrollbar-width:none;border-radius:8px;background:linear-gradient(white 33.33%,#dbeee9 33.33% 66.66%,white 66.66%);font-variant-numeric:tabular-nums}.dial:before,.dial:after{content:"";display:block;height:36px}.dial span{display:block;height:36px;line-height:36px;scroll-snap-align:center;cursor:pointer}.dial:focus-visible{outline:2px solid #006e60}.dial span.chosen{font-weight:750;color:#075346}
+.station-options{display:flex;flex-wrap:wrap;gap:5px}.station-options label{position:relative;cursor:pointer;margin:0}.station-options input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}.station-options span{display:grid;place-items:center;min-height:40px;padding:5px 10px;background:white;border:1px solid #adbdc4;border-radius:8px}.station-options input:checked+span{color:white;background:#006e60;border-color:#006e60}.station-options input:focus-visible+span{outline:3px solid #d2a037}.stop legend{padding-bottom:6px}.stop label[hidden]{display:none}#booking .tools{margin-top:12px}
+.delegate{flex-wrap:wrap;padding:7px 0}.delegate b{margin-right:auto}.delegate label{margin:0}
+.trip-times{display:flex;align-items:center;flex-wrap:wrap;gap:4px 9px;margin-top:3px}.trip-arrival{background:#deedf9;color:#174e75;border-radius:5px;padding:2px 7px;font-weight:700}.trip-times small{font-variant-numeric:tabular-nums}
+footer{margin-top:16px;padding-top:10px;border-top:1px solid #cbd6da}
+html{background:#e4e9eb}body{min-height:100vh;isolation:isolate;background:transparent}body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:#e4e9eb url("./cab-382.jpg") 39% center/cover no-repeat}header,main{background:rgba(245,248,250,.96)}main{border-radius:0 0 14px 14px}@media(min-width:1050px){header,main{margin-right:3vw;margin-left:auto}}@media(max-width:700px){body::before{background-position:38% center}header,main{width:calc(100% - 16px)}main{padding:12px}}@media(max-width:700px){header{flex-wrap:wrap;gap:6px}}[hidden]{display:none!important}header,main{margin-inline:auto;background:rgba(244,248,250,.81)}section,details,form{background-color:rgba(255,255,255,.94)}#list .row{min-width:0}body::before{background-position:29% center}h1{text-align:center;text-wrap:balance}.profile select{width:100%;max-width:100%}#account-form{max-width:440px;margin:12px auto}#account-form input,#account-form select{font-size:16px}#account-form .tools{margin-top:12px}@media(max-width:700px){body::before{background-image:url("./cab-382-mobile.jpg");background-position:26% center}.row-actions{max-width:57%}.profile select{margin-inline:0}.driver-info b{white-space:normal}}footer{display:flex;align-items:center;justify-content:space-between;gap:12px}#logout{background:transparent;border:0;color:#385462;text-decoration:underline;font-size:.9rem}#myName{padding-block:8px}#sync{color:#783e19}.account-modes{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-bottom:14px;background:#e5edef;border-radius:10px;padding:4px}.account-modes button{min-height:46px;background:transparent;border:0}.account-modes button[aria-pressed=true]{background:#fff;color:#005e52;font-weight:700;box-shadow:0 1px 4px #2334}</style><body><header><strong>▥ &nbsp; Локомотивная бригада</strong><span class="demo">Тепловоз 382</span></header>
+<main><h1>Очередь машинистов тепловоза 382</h1><form id="account-form">
+<div class="account-modes" aria-label="Действие с аккаунтом"><button id="modeLogin" type="button" aria-pressed="true">Вход</button><button id="modeRegister" type="button" aria-pressed="false">Регистрация</button></div>
+<label>Имя, логин или ник<input id="regEmail" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="80" required></label>
+<label>Пароль<input id="regPass" type="password" minlength="8" maxlength="128" autocomplete="new-password" required></label>
+<label id="roleLabel">Кто вы?<select id="regRole" required><option value="">Выберите роль</option><option value="helper">Помощник</option><option value="driver">Машинист</option></select></label>
+<small id="authHint">После регистрации Ахмед подтвердит доступ.</small>
+<button class="main" id="authSubmit">Зарегистрироваться</button>
+<p id="authMessage" role="status"></p></form>
+<section id="gate" hidden><b id="gateText"></b></section><div id="privateApp" hidden><div class="tools"><b id="myName"></b><small id="sync" role="status" hidden></small></div><section><h2>Очередь на поездку</h2><div id="list"></div><button id="openForm" class="main">Записать явку</button></section>
+<section id="absent" hidden><h2>Временно вне очереди</h2><div id="absentList"></div></section>
+<form id="booking" hidden><h2 id="formTitle"></h2><div id="stops"></div><fieldset><legend>Время явки</legend><div class="wheels"><div><small>Часы</small><div class="dial" id="hours" tabindex="0" role="spinbutton" aria-label="Часы"></div></div><b>:</b><div><small>Минуты</small><div class="dial" id="minutes" tabindex="0" role="spinbutton" aria-label="Минуты"></div></div></div></fieldset><div class="tools"><button type="button" id="cancel">Закрыть</button><button style="background:#006e60;color:white">Сохранить</button></div></form>
+<p role="status" id="msg"></p>
+<details open><summary>История бригады</summary><ol id="history"></ol><button id="undo">Отменить последнее действие</button></details>
+<details id="access" hidden><summary>Назначения участников</summary><p>Машинист участвует в очереди. Помощник видит очередь и историю.</p><div id="requests"></div><div id="delegates"></div></details>
+<details id="rosterPanel" hidden><summary>Состав и порядок бригад</summary><p>Перетащите строки за ⠿. Состав пополняется после подтверждения участников.</p><div id="roster"></div><div class="tools" id="rosterActions"><button id="add" hidden>Добавить машиниста</button><button id="apply">Сохранить порядок</button></div></details>
+</div><footer><small>Создатель сайта — Ахмед Илья</small><button type="button" id="logout" hidden>Выйти</button></footer></main>
+<script>
+const $=id=>document.getElementById(id),owner=1,maxDrivers=10,ownerName='Жамаев Ахмед';
+let state={base:[],up:[],helpers:[1],status:{},names:{}},actor=null,admins=[],log=[],requests={};
+const helpers=()=>[...new Set([owner,...(state.helpers??[0])])];
+const isDriver=()=>state.base.includes(actor)&&!helpers().includes(actor);
+const admin=()=>actor===owner||(isDriver()&&admins.includes(actor));
+const available=n=>state.status[n]!=='Не могу ехать';
+const allDrivers=()=>[...new Set(state.up)];
+const drivers=()=>allDrivers().filter(available), name=n=>n===owner?ownerName:state.names?.[n]||(n===0?'Участник А':'№ '+n);
+function exchanges(){return state.exchanges??(state.exchange?[state.exchange]:[])}
+function setExchanges(items){state.exchanges=items;delete state.exchange}
+function swapSlots(a,b){
+ const i=state.up.indexOf(a),j=state.up.indexOf(b);
+ [state.up[i],state.up[j]]=[state.up[j],state.up[i]]
+}
+function setStatus(n,value){
+ if(value==='Не могу ехать'){
+  const keep=[];
+  for(const pair of exchanges()){
+   if(pair.driver===n||pair.partner===n)swapSlots(pair.driver,pair.partner);
+   else keep.push(pair)
+  }
+  setExchanges(keep)
+ }
+ state.status[n]=value
+}
+function resetOrder(seq){
+ setExchanges([]);
+ const start=state.base.indexOf(seq[0]);
+ state.up=[...seq,...state.base.slice(start),...state.base.slice(0,start)]
+}
+function consume(){
+ const q=drivers(),i=q.indexOf(actor),full=allDrivers();
+ if(i<0)return;
+ if(i>0){
+  const at=full.indexOf(actor);
+  resetOrder([...full.slice(at+1),actor,...full.slice(0,at)]);return
+ }
+ setExchanges(exchanges().filter(pair=>pair.driver!==actor&&pair.partner!==actor));
+ const count=state.up.indexOf(actor)+1;
+ for(let j=0;j<count;j++){
+  state.up.shift();const tail=state.up.at(-1);
+  state.up.push(state.base[(state.base.indexOf(tail)+1)%state.base.length])
+ }
+}
+function option(value,label){return new Option(label,value)}
+const statuses={'Могу ехать':'available','Под сомнением':'uncertain','Не могу ехать':'unavailable'};
+function driverRow(number,position,below=null){
+ const row=document.createElement('div'),info=document.createElement('div');
+ row.className=number===actor?'row is-self':'row';info.className='driver-info';
+ const title=document.createElement('b'),caption=document.createElement('small');
+ title.textContent=name(number);caption.textContent=position;
+ if(number===actor){
+  const badge=document.createElement('span');badge.className='self-badge';badge.textContent='Вы';title.append(' ',badge)
+ }
+ if(position==='1-й в очереди')caption.className='next';
+ info.append(title,caption);
+ const own=number===actor,status=state.status[number]||'Могу ехать';
+ const control=document.createElement(own?'select':'span');
+ control.className='availability '+statuses[status];
+ if(own){
+  control.setAttribute('aria-label','Мой статус, машинист '+name(number));
+  control.replaceChildren(...Object.keys(statuses).map(s=>option(s,s)));
+  control.value=status;
+  control.onchange=()=>{const value=control.value;send('status',{value})};
+ }else{control.textContent=status}
+ const actions=document.createElement('div');actions.className='row-actions';actions.append(control);
+ const pairs=exchanges(),exchange=pairs.find(p=>p.partner===number);
+ const occupied=n=>pairs.some(p=>p.driver===n||p.partner===n);
+ if(isDriver() && below===actor && !occupied(number) && !occupied(actor)){
+  const label=document.createElement('label'),box=document.createElement('input');
+  label.className='exchange';box.type='checkbox';
+  label.append(box,document.createTextNode('Поменяться с '+name(number)+' на одну поездку'));
+  box.onchange=()=>send('swap',{id:number});
+  actions.append(label)
+ }else if(exchange){
+  const note=document.createElement('span');note.className='exchange-note';
+  note.textContent='Обмен с '+name(exchange.driver)+' на одну поездку';actions.append(note)
+ }
+ row.append(info,actions);return row
+}
+function historyItem(entry){
+ const li=document.createElement('li');
+ // Older versions embedded the arrival timestamp directly in the event text.
+ const legacy=!entry.trip&&entry.note.match(/^(.*) · (\d{2}\.\d{2}\.\d{4}),?\s+(\d{1,2}:\d{2})(?::\d{2})?(.*)$/);
+ const posted=entry.time.match(/^(\d{2}\.\d{2}\.\d{4}),?\s+(\d{1,2}:\d{2})(?::\d{2})?$/);
+ if((!entry.trip&&!legacy)||!posted){li.textContent=entry.note+' · '+entry.time;return li}
+ const trip=entry.trip;
+ const date=trip?trip.when.slice(0,10).split('-').reverse().join('.'):legacy[2];
+ const time=trip?trip.when.slice(11,16):legacy[3];
+ li.append(document.createTextNode(trip?entry.note:legacy[1]+legacy[4]));
+ const line=document.createElement('div'),arrival=document.createElement('span'),reported=document.createElement('small'),dates=document.createElement('small');
+ line.className='trip-times';arrival.className='trip-arrival';
+ arrival.textContent='Явка '+time;reported.textContent='Записано в '+posted[2];
+ dates.textContent=date;
+ line.append(arrival,reported,dates);li.append(line);return li
+}
+function render(){
+ const q=drivers();$('myName').textContent=name(actor);
+ const l=state.last;
+ const hasTrip=l&&q.includes(l.actor),lead=hasTrip?l.actor:q[0];
+ const waiting=q.filter(n=>n!==lead);
+ if(q.length)$('list').replaceChildren(driverRow(lead,hasTrip?'Явка '+l.when.slice(11,16)+' · '+l.dest:lead===actor?'Сейчас ваша явка':'Сейчас его явка',hasTrip?null:waiting[0]),...waiting.map((n,i)=>driverRow(n,(i+1)+'-й в очереди',waiting[i+1])));
+ else $('list').textContent='Сейчас очередь пуста.';
+ const absent=state.base.filter(n=>!available(n));
+ $('absent').hidden=!absent.length;
+ $('absentList').replaceChildren(...absent.map(n=>driverRow(n,'Вне очереди')));
+ $('openForm').hidden=!state.base.includes(actor)||!available(actor);
+ $('rosterPanel').hidden=!admin();$('access').hidden=actor!==owner;renderDelegates();
+ const u=state.canUndo;$('undo').hidden=!u||!(admin()||isDriver()&&u.by===actor)||u.restricted&&!admin();
+ if(!isDriver()||!available(actor))$('booking').hidden=true;
+ if(!$('rosterPanel').open)buildRoster();
+ $('history').replaceChildren(...log.slice().reverse().map(historyItem));if(!log.length)$('history').textContent='Действий пока нет.';
+
+}
+const stations=['Артезиан','Кизляр','Махачкала','Грозный','Прохладная','Кизилюрт','Минеральные Воды'];
+function stopValue(group){
+ const choice=group.querySelector('input:checked');
+ return choice?.value==='__other'?group.querySelector('input[type=text]').value.trim():choice?.value||''
+}
+function showStations(){
+ const group=document.createElement('fieldset'),legend=document.createElement('legend');
+ group.className='stop';legend.textContent='Куда едете?';
+ const choices=document.createElement('div');choices.className='station-options';
+ const custom=document.createElement('label'),input=document.createElement('input');
+ custom.hidden=true;input.type='text';input.maxLength=80;input.disabled=true;custom.append('Название станции',input);
+ input.oninput=()=>{input.setCustomValidity(input.value.trim()?'':'Введите название станции')};
+ for(const station of [...stations,'__other']){
+  const label=document.createElement('label'),radio=document.createElement('input'),caption=document.createElement('span');
+  radio.type='radio';radio.name='station';radio.value=station;radio.required=true;
+  caption.textContent=station==='__other'?'Другая станция':station;
+  radio.onchange=()=>{const other=station==='__other';custom.hidden=!other;input.disabled=!other;input.required=other;if(other)input.focus()};
+  label.append(radio,caption);choices.append(label)
+ }
+ group.append(legend,choices,custom);
+ $('stops').replaceChildren(group)
+}
+const pad=n=>String(n).padStart(2,'0');
+function makeDial(id,count){
+ const el=$(id);
+ const get=()=>Math.max(0,Math.min(count-1,Math.round(el.scrollTop/36)));
+ function mark(){const n=get();el.setAttribute('aria-valuenow',n);for(const child of el.children)child.classList.toggle('chosen',Number(child.textContent)===n)}
+ function set(n){el.scrollTop=Math.max(0,Math.min(count-1,n))*36;mark()}
+ el.setAttribute('aria-valuemin','0');el.setAttribute('aria-valuemax',count-1);
+ for(let n=0;n<count;n++){const item=document.createElement('span');item.textContent=pad(n);item.onclick=()=>set(n);el.append(item)}
+ el.onscroll=mark;el.onkeydown=e=>{const n=get();const keys={ArrowDown:n+1,ArrowUp:n-1,Home:0,End:count-1};if(Object.hasOwn(keys,e.key)){e.preventDefault();set(keys[e.key])}};
+ return {get,set}
+}
+const hours=makeDial('hours',24),minutes=makeDial('minutes',60);
+function nextArrival(h,m,now=new Date()){
+ const date=new Date(now);if(h*60+m<now.getHours()*60+now.getMinutes())date.setDate(date.getDate()+1);
+ return date.getFullYear()+'-'+pad(date.getMonth()+1)+'-'+pad(date.getDate())+'T'+pad(h)+':'+pad(m)
+}
+$('openForm').onclick=()=>{
+ if(!isDriver())return;
+ $('booking').reset();showStations();$('booking').hidden=false;
+ $('formTitle').textContent='Явка машиниста '+name(actor);
+ const now=new Date();hours.set(now.getHours());minutes.set(now.getMinutes());$('stops').querySelector('input').focus()
+};
+$('cancel').onclick=()=>{$('booking').hidden=true};
+$('booking').onsubmit=e=>{e.preventDefault();const dest=stopValue($('stops'));if(!dest)return;const when=nextArrival(hours.get(),minutes.get());send('book',{dest,when}).then(ok=>{if(ok)$('booking').hidden=true})};
+const roster=$('roster');
+function updatePositions(){
+ const rows=Array.from(roster.children);
+ rows.forEach((row,i)=>{
+  row.querySelector('.pos').textContent=i+1;
+  row.querySelector('.remove').hidden=true
+ });
+ $('add').disabled=rows.length>=maxDrivers
+}
+function addRow(id,value){
+ const row=document.createElement('div');row.className='roster-row';row.dataset.id=id;
+ row.innerHTML='<button type="button" class="grip" aria-label="Переместить строку, используйте клавиши вверх и вниз">⠿</button><span class="pos"></span><input required maxlength="40" aria-label="Имя машиниста"><button type="button" class="remove" aria-label="Убрать машиниста">×</button>';
+ row.querySelector('input').value=value;row.querySelector('input').readOnly=id===owner;
+ row.querySelector('.remove').onclick=()=>{if(roster.children.length>5){row.remove();updatePositions()}};
+ roster.append(row)
+}
+function buildRoster(){
+ roster.replaceChildren();
+ for(const id of state.base)addRow(id,name(id));
+ updatePositions()
+}
+let moving=null;
+roster.onpointerdown=e=>{
+ if(!e.target.closest('.grip')||moving||e.button!==0)return;
+ const row=e.target.closest('.roster-row');moving={row,id:e.pointerId};
+ roster.setPointerCapture(e.pointerId);row.classList.add('dragging');e.preventDefault()
+};
+roster.onpointermove=e=>{
+ if(!moving||e.pointerId!==moving.id)return;
+ if(e.clientY<48)window.scrollBy(0,-18);
+ else if(e.clientY>innerHeight-48)window.scrollBy(0,18);
+ const next=Array.from(roster.children).find(row=>{
+  if(row===moving.row)return false;
+  const box=row.getBoundingClientRect();return e.clientY<box.top+box.height/2
+ });
+ if(moving.row.nextElementSibling!==(next||null)){
+  roster.insertBefore(moving.row,next||null);updatePositions()
+ }
+};
+roster.onlostpointercapture=()=>{if(moving)moving.row.classList.remove('dragging');moving=null};
+roster.onkeydown=e=>{
+ if(!e.target.matches('.grip')||!['ArrowUp','ArrowDown'].includes(e.key))return;
+ e.preventDefault();const row=e.target.parentElement;
+ if(e.key==='ArrowUp'&&row.previousElementSibling)roster.insertBefore(row,row.previousElementSibling);
+ if(e.key==='ArrowDown'&&row.nextElementSibling)roster.insertBefore(row.nextElementSibling,row);
+ e.target.focus();updatePositions()
+};
+$('add').onclick=()=>{
+ if(roster.children.length>=maxDrivers)return;
+ const used=Array.from(roster.children,row=>Number(row.dataset.id));
+ const id=Math.max(state.last?.actor||0,...Object.keys(state.names||{}).map(Number),...state.base,...helpers(),...used)+1;
+ addRow(id,'');updatePositions();roster.lastElementChild.querySelector('input').focus()
+};
+$('apply').onclick=()=>{
+ if(!admin())return;
+ const ids=[],names={...state.names};
+ for(const row of roster.children){
+  const input=row.querySelector('input'),id=Number(row.dataset.id);
+  if(!input.value.trim()){input.value='';input.reportValidity();return}
+  ids.push(id);names[id]=input.value.trim()
+ }
+ send('roster',{ids,names},rosterVersion).then(ok=>{if(ok)$('rosterPanel').open=false})
+};
+let rosterVersion=0;
+$('rosterPanel').ontoggle=()=>{if($('rosterPanel').open){rosterVersion=state.version;buildRoster()}};
+$('undo').onclick=()=>send('undo');
+function assignRole(id,toDriver){return send('role',{id,role:toDriver?'driver':'helper'})}
+function renderDelegates(){
+ const panel=$('delegates');panel.replaceChildren();if(actor!==owner)return;
+ for(const id of [...state.base,...helpers()].filter(n=>n!==owner)){
+  const driver=state.base.includes(id),row=document.createElement('div'),title=document.createElement('b'),select=document.createElement('select');
+  row.className='delegate';title.textContent=name(id);
+  select.setAttribute('aria-label','Роль: '+name(id));
+  select.append(option('driver','Машинист'),option('helper','Помощник'));select.value=driver?'driver':'helper';
+  select.onchange=()=>assignRole(id,select.value==='driver');row.append(title,select);
+  if(driver){
+   const label=document.createElement('label'),box=document.createElement('input');
+   box.type='checkbox';box.checked=admins.includes(id);
+   box.onchange=()=>{
+    if(actor!==owner||!state.base.includes(id))return;
+    send('admin',{id,enabled:box.checked});
+   };
+   label.append(box,document.createTextNode(' Администратор'));row.append(label)
+  }
+  panel.append(row)
+ }
+}
+</script><script src="config.js"></script><script src="auth.js" type="module"></script></body></html>
