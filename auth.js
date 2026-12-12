@@ -42,7 +42,7 @@ window.send=async(type,params={},version=state.version)=>{
 function drawRequests(){
  const panel=$('requests');panel.replaceChildren();
  for(const [uid,request] of Object.entries(requests)){
-  if(request.rejected)continue;
+  if(request.rejected||request.removed)continue;
   const row=document.createElement('div'),label=document.createElement('b'),roles=document.createElement('select'),accept=document.createElement('button');
   const reject=document.createElement('button');
   row.className='delegate';label.textContent=request.name+' · заявка';
@@ -76,7 +76,8 @@ function session(user){
     if(g!==generation||attached||data.activated)return;
     observe('requests/'+user.uid,request=>{
      if(attached)return;
-     if(request?.rejected)gate('Заявка отклонена.');
+     if(request?.removed)gate('Доступ к бригаде отозван.');
+     else if(request?.rejected)gate('Заявка отклонена.');
      else if(request)gate('Заявка на роль «'+(request.role==='driver'?'Машинист':'Помощник')+'» ожидает подтверждения.');
      else if(!working){$('gate').hidden=true;form.hidden=false;setMode('finish')}
     },g)
